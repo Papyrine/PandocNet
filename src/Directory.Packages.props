@@ -8,8 +8,8 @@
     <PackageVersion Include="MarkdownSnippets.MsBuild" Version="30.0.1" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.0" />
-    <PackageVersion Include="ProjectDefaults" Version="1.0.192" />
-    <PackageVersion Include="ProjectFiles" Version="1.6.0" />
+    <PackageVersion Include="ProjectDefaults" Version="1.0.193" />
+    <PackageVersion Include="ProjectFiles" Version="1.7.0" />
     <PackageVersion Include="Replicant" Version="3.3.0" />
     <PackageVersion Include="Sbom" Version="1.0.0" />
     <PackageVersion Include="SponsorCheck" Version="0.29.0" GitHubSponsorsAccount="Papyrine" SponsorOwner="Papyrine" CheckTransitiveReferences="true" SponsorLandingUrl="https://github.com/sponsors/Papyrine" />
