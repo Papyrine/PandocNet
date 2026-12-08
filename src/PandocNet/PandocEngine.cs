@@ -35,13 +35,14 @@ public class PandocEngine(string? pandocPath = null, Func<HttpClient>? httpClien
     {
         inOptions ??= new();
         outOptions ??= new();
-        var arguments = new List<string>(Options.GetArguments(options))
-        {
+        List<string> arguments =
+        [
+            .. Options.GetArguments(options),
             // Force binary to stdout
-            "--output=-"
-        };
-        arguments.AddRange(inOptions.GetArguments());
-        arguments.AddRange(outOptions.GetArguments());
+            "--output=-",
+            .. inOptions.GetArguments(),
+            .. outOptions.GetArguments()
+        ];
 
         var command = CommandFormatter.Build(pandocPath, arguments);
 

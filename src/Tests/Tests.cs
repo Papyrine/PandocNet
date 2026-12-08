@@ -13,10 +13,10 @@ public class Tests
     static void WriteInclude(string target)
     {
         var solutionDirectory = ProjectFiles.SolutionDirectory;
-        var includePath = Path.Combine(solutionDirectory, $"{target.ToLower()}.include.md");
+        var includePath = solutionDirectory + $"{target.ToLower()}.include.md";
         var builder = new StringBuilder();
-        var projectDirectory = Path.Combine(solutionDirectory, "PandocNet");
-        var targetDirectory = Path.Combine(projectDirectory, target);
+        var projectDirectory = solutionDirectory + "PandocNet";
+        var targetDirectory = projectDirectory + target;
         foreach (var file in Directory.EnumerateFiles(targetDirectory, "*", SearchOption.AllDirectories))
         {
             var fileContent = File.ReadAllText(file)

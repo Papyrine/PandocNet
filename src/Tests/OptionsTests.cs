@@ -8,8 +8,12 @@ public class OptionsTests
         {
             VariablesJson = new Dictionary<string, string>
             {
-                { "foo", "false" },
-                { "colors", "[\"red\",\"green\"]" }
+                {
+                    "foo", "false"
+                },
+                {
+                    "colors", "[\"red\",\"green\"]"
+                }
             }
         };
 
@@ -26,8 +30,12 @@ public class OptionsTests
         {
             Metadata = new Dictionary<string, string>
             {
-                { "title", "My Document" },
-                { "author", "Jane" }
+                {
+                    "title", "My Document"
+                },
+                {
+                    "author", "Jane"
+                }
             }
         };
 
@@ -57,7 +65,9 @@ public class OptionsTests
         {
             Variables = new Dictionary<string, string>
             {
-                { "margin-top", "1in" }
+                {
+                    "margin-top", "1in"
+                }
             }
         };
 
@@ -73,8 +83,12 @@ public class OptionsTests
         {
             Metadata = new Dictionary<string, string>
             {
-                { "title", "Test" },
-                { "draft", "true" }
+                {
+                    "title", "Test"
+                },
+                {
+                    "draft", "true"
+                }
             }
         };
 
@@ -126,7 +140,12 @@ public class OptionsTests
     [Test]
     public async Task GlobalVerbose()
     {
-        var args = Options.GetArguments(new Options { Verbose = true }).ToList();
+        var args = Options.GetArguments(
+                new()
+                {
+                    Verbose = true
+                })
+            .ToList();
 
         await Assert.That(args).Contains("--verbose");
     }
@@ -134,7 +153,12 @@ public class OptionsTests
     [Test]
     public async Task GlobalQuiet()
     {
-        var args = Options.GetArguments(new Options { Quiet = true }).ToList();
+        var args = Options.GetArguments(
+                new()
+                {
+                    Quiet = true
+                })
+            .ToList();
 
         await Assert.That(args).Contains("--quiet");
     }
@@ -142,7 +166,11 @@ public class OptionsTests
     [Test]
     public async Task GlobalFailIfWarnings()
     {
-        var args = Options.GetArguments(new Options { FailIfWarnings = true }).ToList();
+        var args = Options.GetArguments(
+            new()
+            {
+                FailIfWarnings = true
+            }).ToList();
 
         await Assert.That(args).Contains("--fail-if-warnings");
     }

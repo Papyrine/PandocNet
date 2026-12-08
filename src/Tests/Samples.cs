@@ -31,7 +31,7 @@ public class Samples
         {
             #region streams
 
-            await using var inStream = File.OpenRead("sample.md");
+            await using var inStream = ProjectFiles.sample_md.OpenRead();
             await using var outStream = File.OpenWrite("output.html");
             await PandocInstance.Convert<CommonMarkIn, HtmlOut>(inStream, outStream);
 
