@@ -56,7 +56,7 @@ var html = await PandocInstance.ConvertToText<CommonMarkIn, HtmlOut>("*text*");
 <!-- snippet: streams -->
 <a id='snippet-streams'></a>
 ```cs
-await using var inStream = File.OpenRead("sample.md");
+await using var inStream = ProjectFiles.sample_md.OpenRead();
 await using var outStream = File.OpenWrite("output.html");
 await PandocInstance.Convert<CommonMarkIn, HtmlOut>(inStream, outStream);
 ```
